@@ -1,0 +1,48 @@
+# Codemagic workflow for Text While You Drive Legally (iOS) — ready, not started.
+# Gates before first run (see SPEC.md):
+#  1. GitHub repo pastorcarsoncole/text-while-you-drive must exist and
+#     this code pushed (repo creation needs Carson's GitHub sign-in —
+#     Google SSO — via the browser; the SSH push route is proven once
+#     the repo exists).
+#  2. App Store Connect record for com.victoryontherock.textwhileyoudrive
+#     (desk sitting — Carson's Apple ID; exact steps in SPEC.md).
+#  3. Add this repo as its own app in Codemagic (web UI), reuse the
+#     "Codemagic" ASC integration; signing via the same team certificate
+#     road as VoicePerfect. No private key lives in this repo.
+#  4. Ears refresh: this snapshot's DictationController descends from
+#     VoicePerfect's phone-proven build-43 controller; swap in the
+#     current VoicePerfect controller once the VoicePerfect polish lane
+#     lands, and re-run the harness, before the build that goes to a phone.
+# Stops at TestFlight. Store submission only on Carson's word.
+workflows:
+  ios-release:
+    name: Text While You Drive Legally — iOS (TestFlight)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: Codemagic
+    environment:
+      vars:
+        XCODE_PROJECT: "ios/App/App.xcodeproj"
+        XCODE_SCHEME: "App"
+        BUNDLE_ID: "com.victoryontherock.textwhileyoudrive"
+    scripts:
+      - name: Command-engine harness (the exact bundled DrivingEngine.js)
+        script: |
+          node harness-driving.js
+      - name: Set up code signing
+        script: |
+          keychain initialize
+          app-store-connect fetch-signing-files $BUNDLE_ID --type IOS_APP_STORE --create
+          keychain add-certificates
+          xcode-project use-profiles
+      - name: Build the .ipa
+        script: |
+          xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false
