@@ -73,6 +73,20 @@ Dark cab face. Parked: title, the queue first (READY TO SEND), START DRIVE, driv
 
 **Never tested by Carson while driving.** Passenger-operated observation only on later drives.
 
+## Addendum — the Android car build (Dec 29, 2026)
+
+On Carson's Dec 29 order ("Finish and perfect Texting While Driving.
+It needs its own screen"), the Car Screen Kit's Road 1 was built: a
+complete signed Android APK of this same app — same byte-identical
+`DrivingEngine.js` (Node harness 56/56 + a new Rhino harness 15/15),
+motion-lock per the kit package §4, the parked send via SmsManager
+under the same confirmed-send honesty contract, in-motion queueing
+unchanged. Full record: `ANDROID-BUILD-2026-12-29.md`; code in
+`android/`. Gates above are unchanged for iOS, except gate 1 (GitHub
+repo) which is CLOSED — the repo exists and is pushed (Dec 26). The
+car proof on a real device is still owed before anything is called
+working; Carson's unit-#1 tablet is his purchase (kit package §7).
+
 ## Pricing (standing recommendation, Carson decides)
 
 Unchanged from the Dec 11 lane: CA$24.99/year standalone (7-day free trial) once it can ship; the real road is the VoicePerfect Family bundle CA$59.99/year. No free tier with ads — a driving app with ads is a safety and review problem. Command card free forever.

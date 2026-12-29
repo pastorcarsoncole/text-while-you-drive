@@ -1,0 +1,5 @@
+build/
+dist/
+app/src/main/assets/DrivingEngine.js
+signing/twd.keystore
+signing/keystore-password.txt

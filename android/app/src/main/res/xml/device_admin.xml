@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-policies>
+        <!-- Lock-task (kiosk pinning) is granted to a device owner
+             without any policy here; no wipe/lock/password policy is
+             requested — this screen locks ITSELF in, nothing else. -->
+    </uses-policies>
+</device-admin>
