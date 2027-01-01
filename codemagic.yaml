@@ -33,6 +33,7 @@ workflows:
       - name: Set up code signing
         script: |
           keychain initialize
+          export CERTIFICATE_PRIVATE_KEY="$(cat signing/certificate_private_key.pem)"
           app-store-connect fetch-signing-files $BUNDLE_ID --type IOS_APP_STORE --create
           keychain add-certificates
           xcode-project use-profiles
